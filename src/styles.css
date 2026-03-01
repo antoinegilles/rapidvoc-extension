@@ -1,0 +1,20 @@
+/* ── Bouton micro injecté dans la toolbar Gmail compose ──────────────── */
+
+.vocal-icon-btn {
+  border: none;
+  background: none;
+  padding: 4px;
+  cursor: pointer;
+  color: #5f6368;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vocal-icon-btn:hover {
+  color: #202124;
+}
+
+.vocal-icon-btn svg {
+  pointer-events: none;
+}

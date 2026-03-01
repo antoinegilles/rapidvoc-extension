@@ -1,0 +1,8 @@
+# ── OS ───────────────────────────────────────────────────────────────────
+.DS_Store
+
+# ── Node (si tu ajoutes des dépendances plus tard) ──────────────────────
+node_modules/
+
+# ── Paquets de distribution ──────────────────────────────────────────────
+*.zip

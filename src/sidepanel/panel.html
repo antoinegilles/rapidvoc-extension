@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="loginTitle">RapidVoc</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+
+<body>
+  <div id="app">
+
+    <!-- ═══ Vue Login (avant authentification) ═══ -->
+    <div id="view-login" class="view">
+      <div class="login-content">
+        <div class="login-icon">
+          <svg class="w-2 h-2 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="23" />
+            <line x1="8" y1="23" x2="16" y2="23" />
+          </svg>
+        </div>
+        <h1 class="login-title" data-i18n="loginTitle">RapidVoc</h1>
+        <p class="login-subtitle" data-i18n="loginSubtitle">Record and send voice messages from Gmail.</p>
+        <button id="btn-google-signin" class="btn btn-google">
+          <svg viewBox="0 0 24 24" width="20" height="20">
+            <path
+              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"
+              fill="#4285F4" />
+            <path
+              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+              fill="#34A853" />
+            <path
+              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+              fill="#FBBC05" />
+            <path
+              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+              fill="#EA4335" />
+          </svg>
+          <span data-i18n="loginGoogle">Continue with Google</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ Vue Recorder (après authentification) ═══ -->
+    <div id="view-recorder" class="view hidden">
+
+      <!-- Header : avatar + nom + icône app -->
+      <div id="user-header">
+        <img id="user-avatar" src="" data-i18n-alt="avatarAlt" alt="Avatar">
+        <span id="user-name"></span>
+        <!-- Icône app RapidVoc -->
+        <div id="app-logo" class="app-logo" data-i18n-title="appLogoTitle" title="RapidVoc">
+
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" fill="#4f46e5" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="23" />
+            <line x1="8" y1="23" x2="16" y2="23" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Zone d'enregistrement -->
+      <div id="recorder-section">
+
+        <!-- État idle : bouton record + titre -->
+        <div id="state-idle" class="rec-state">
+          <input id="input-title" type="text" data-i18n-placeholder="inputTitlePlaceholder" placeholder="Voice message title (optional)" maxlength="100"
+            class="input-title">
+
+          <div class="idle-record-zone">
+            <div class="idle-pulse-ring"></div>
+            <button id="btn-record" class="btn-record" data-i18n-aria="recordAriaLabel" aria-label="Record">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a4 4 0 0 0-4 4v7a4 4 0 0 0 8 0V5a4 4 0 0 0-4-4z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="23" />
+                <line x1="8" y1="23" x2="16" y2="23" />
+              </svg>
+            </button>
+          </div>
+          <div class="idle-text">
+            <p class="idle-label" data-i18n="idleLabel">Record a voice message</p>
+            <p class="idle-hint" data-i18n="idleHint">Press the mic to start</p>
+          </div>
+        </div>
+
+        <!-- État recording : cercle décompte + pause/stop/annuler -->
+        <div id="state-recording" class="rec-state hidden">
+          <div class="countdown-ring">
+            <svg viewBox="0 0 120 120" width="120" height="120">
+              <circle cx="60" cy="60" r="54" class="countdown-track" />
+              <circle cx="60" cy="60" r="54" class="countdown-progress" id="countdown-circle" />
+            </svg>
+            <div class="countdown-inner">
+              <span class="rec-dot"></span>
+              <span id="rec-timer" class="countdown-time">01:30</span>
+            </div>
+          </div>
+          <div class="rec-actions">
+            <button id="btn-stop" class="btn btn-stop-rec" data-i18n="btnStop">Finish</button>
+            <div class="rec-actions-row">
+              <button id="btn-pause" class="btn btn-secondary btn-small" data-i18n="btnPause">Pause</button>
+              <button id="btn-cancel" class="btn btn-ghost btn-small" data-i18n="btnRestart">Restart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- État paused : cercle figé + reprendre/stop/annuler -->
+        <div id="state-paused" class="rec-state hidden">
+          <div class="countdown-ring paused">
+            <svg viewBox="0 0 120 120" width="120" height="120">
+              <circle cx="60" cy="60" r="54" class="countdown-track" />
+              <circle cx="60" cy="60" r="54" class="countdown-progress paused" id="countdown-circle-paused" />
+            </svg>
+            <div class="countdown-inner">
+              <span class="rec-dot paused"></span>
+              <span id="paused-timer" class="countdown-time paused">01:30</span>
+            </div>
+          </div>
+          <div class="rec-actions">
+            <button id="btn-stop-paused" class="btn btn-stop-rec" data-i18n="btnStop">Finish</button>
+            <div class="rec-actions-row">
+              <button id="btn-resume" class="btn btn-primary btn-small" data-i18n="btnResume">Resume</button>
+              <button id="btn-cancel-paused" class="btn btn-ghost btn-small" data-i18n="btnRestart">Restart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- État preview : card style comme le screenshot -->
+        <div id="state-preview" class="rec-state hidden">
+          <div class="preview-card">
+            <!-- Header card : avatar + nom + icône waveform -->
+            <div class="preview-card-header">
+              <img id="preview-avatar" class="preview-card-avatar" src="" alt="">
+              <span id="preview-user-name" class="preview-card-name"></span>
+              <div class="preview-card-waveform">
+                <svg viewBox="0 0 24 24" fill="none" width="22" height="22" stroke="#4f46e5" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" fill="#4f46e5" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="23" />
+                  <line x1="8" y1="23" x2="16" y2="23" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Titre éditable -->
+            <div id="title-edit-section" class="title-edit-section">
+              <span id="preview-title-display" class="preview-title-display" data-i18n="addTitle">Add a title</span>
+              <button id="btn-edit-title" class="btn-icon btn-edit-title" data-i18n-aria="editTitleAriaLabel" aria-label="Edit title">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                </svg>
+              </button>
+            </div>
+            <input id="title-edit-input" type="text" class="title-edit-input hidden" data-i18n-placeholder="titleInputPlaceholder" placeholder="Voice message title"
+              maxlength="100">
+
+            <!-- Player : bouton play rond + waveform + durée -->
+            <div class="preview-player">
+              <button id="btn-play" class="btn-play-round" data-i18n-aria="listenAriaLabel" aria-label="Listen">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="#fff">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </button>
+              <div id="waveform-container" class="waveform-container">
+                <canvas id="waveform-canvas" class="waveform-canvas"></canvas>
+                <div id="waveform-progress" class="waveform-progress"></div>
+              </div>
+              <span id="preview-duration" class="preview-duration">00:00</span>
+            </div>
+          </div>
+
+          <div class="preview-controls">
+            <button id="btn-redo" class="btn btn-secondary" data-i18n="btnRedo">Redo</button>
+            <button id="btn-validate" class="btn btn-primary" data-i18n="btnSend">Send</button>
+          </div>
+        </div>
+
+        <!-- État uploading -->
+        <div id="state-uploading" class="rec-state hidden">
+          <div class="spinner"></div>
+          <p class="uploading-text" data-i18n="uploadingText">Sending...</p>
+        </div>
+
+        <!-- État success -->
+        <div id="state-success" class="rec-state hidden">
+          <div class="success-icon">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#188038" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </div>
+          <p class="success-msg" data-i18n="successMsg">Voice message inserted in the email!</p>
+          <button id="btn-new" class="btn btn-secondary" data-i18n="btnNewVocal">New voice message</button>
+        </div>
+
+        <!-- Message d'erreur (caché par défaut) -->
+        <div id="error-banner" class="error-banner hidden">
+          <span id="error-text"></span>
+          <button id="btn-dismiss-error" class="btn-icon btn-cancel" data-i18n-aria="closeAriaLabel" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Card upgrade en bas (free uniquement) -->
+      <div id="upgrade-card" class="upgrade-card hidden">
+        <h3 class="upgrade-card-title" data-i18n="upgradeCardTitle">Need more time?</h3>
+        <p class="upgrade-card-desc" data-i18n-html="upgradeCardDesc">Upgrade to Pro for <strong>unlimited messages</strong> and
+          <strong>unlimited recording</strong>.
+        </p>
+        <button id="btn-upgrade-card" class="btn upgrade-card-cta" data-i18n="upgradeCardCta">Upgrade to Pro</button>
+      </div>
+
+      <!-- Sélecteur de source audio (micro) -->
+      <div class="rec-state">
+        <div class="mic-selector">
+          <svg class="mic-selector-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5f6368"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a4 4 0 0 0-4 4v7a4 4 0 0 0 8 0V5a4 4 0 0 0-4-4z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+          </svg>
+          <select id="mic-select" class="mic-select">
+            <option value="" data-i18n="defaultMic">Default microphone</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Bouton déconnexion discret en bas -->
+      <button id="btn-signout" class="btn-signout">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+        <span data-i18n="signOut">Sign out</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══ Modal Upgrade Pro ═══ -->
+  <div id="upgrade-modal" class="upgrade-modal-backdrop hidden">
+    <div class="upgrade-modal-card">
+      <button id="btn-close-modal" class="upgrade-modal-close" data-i18n-aria="closeAriaLabel" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+
+      <span class="upgrade-modal-badge" data-i18n="modalBadge">Unlock all features</span>
+      <h2 class="upgrade-modal-title" data-i18n-html="modalTitle">Upgrade to <span class="upgrade-modal-highlight">Pro</span></h2>
+
+      <ul class="upgrade-feature-list">
+        <li>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1a73e8" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span data-i18n="featureUnlimitedRecordings">Unlimited recordings</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1a73e8" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span data-i18n="featureUnlimitedMessages">Unlimited messages</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1a73e8" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span data-i18n="featureAutoTranscription">Automatic transcription</span>
+        </li>
+      </ul>
+
+      <button id="btn-modal-cta" class="btn upgrade-modal-cta" data-i18n="modalCta">Continue with Pro</button>
+      <p class="upgrade-modal-price" data-i18n="modalPrice">$20/month. Cancel anytime.</p>
+    </div>
+  </div>
+
+  <script src="panel.js"></script>
+</body>
+
+</html>

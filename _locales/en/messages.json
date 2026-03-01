@@ -1,0 +1,174 @@
+{
+  "extName": {
+    "message": "RapidVoc"
+  },
+  "extDescription": {
+    "message": "Record and send voice messages from Gmail."
+  },
+
+  "loginTitle": {
+    "message": "RapidVoc"
+  },
+  "loginSubtitle": {
+    "message": "Record and send voice messages from Gmail."
+  },
+  "loginGoogle": {
+    "message": "Continue with Google"
+  },
+
+  "appLogoTitle": {
+    "message": "RapidVoc"
+  },
+  "avatarAlt": {
+    "message": "Avatar"
+  },
+
+  "inputTitlePlaceholder": {
+    "message": "Voice message title (optional)"
+  },
+  "recordAriaLabel": {
+    "message": "Record"
+  },
+  "idleLabel": {
+    "message": "Record a voice message"
+  },
+  "idleHint": {
+    "message": "Press the mic to start"
+  },
+
+  "btnStop": {
+    "message": "Finish"
+  },
+  "btnPause": {
+    "message": "Pause"
+  },
+  "btnRestart": {
+    "message": "Restart"
+  },
+  "btnResume": {
+    "message": "Resume"
+  },
+
+  "addTitle": {
+    "message": "Add a title"
+  },
+  "editTitleAriaLabel": {
+    "message": "Edit title"
+  },
+  "titleInputPlaceholder": {
+    "message": "Voice message title"
+  },
+  "listenAriaLabel": {
+    "message": "Listen"
+  },
+  "btnRedo": {
+    "message": "Redo"
+  },
+  "btnSend": {
+    "message": "Send"
+  },
+
+  "uploadingText": {
+    "message": "Sending..."
+  },
+  "successMsg": {
+    "message": "Voice message inserted in the email!"
+  },
+  "btnNewVocal": {
+    "message": "New voice message"
+  },
+
+  "closeAriaLabel": {
+    "message": "Close"
+  },
+
+  "upgradeCardTitle": {
+    "message": "Need more time?"
+  },
+  "upgradeCardDesc": {
+    "message": "Upgrade to Pro for <strong>unlimited messages</strong> and <strong>unlimited recording</strong>."
+  },
+  "upgradeCardCta": {
+    "message": "Upgrade to Pro"
+  },
+
+  "defaultMic": {
+    "message": "Default microphone"
+  },
+
+  "signOut": {
+    "message": "Sign out"
+  },
+
+  "modalBadge": {
+    "message": "Unlock all features"
+  },
+  "modalTitle": {
+    "message": "Upgrade to <span class=\"upgrade-modal-highlight\">Pro</span>"
+  },
+  "featureUnlimitedRecordings": {
+    "message": "Unlimited recordings"
+  },
+  "featureUnlimitedMessages": {
+    "message": "Unlimited messages"
+  },
+  "featureAutoTranscription": {
+    "message": "Automatic transcription"
+  },
+  "modalCta": {
+    "message": "Continue with Pro"
+  },
+  "modalPrice": {
+    "message": "$20/month. Cancel anytime."
+  },
+
+  "errorAuth": {
+    "message": "Connection error. Try again."
+  },
+  "errorNoMic": {
+    "message": "No microphone detected"
+  },
+  "errorMicGeneric": {
+    "message": "Microphone $INDEX$",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorMimeNotSupported": {
+    "message": "Audio format not supported by your browser."
+  },
+  "errorMicDenied": {
+    "message": "Microphone access denied. Allow it in your settings."
+  },
+  "errorMicAccess": {
+    "message": "Unable to access the microphone."
+  },
+  "errorSessionExpired": {
+    "message": "Session expired. Please sign in again."
+  },
+  "errorCheckout": {
+    "message": "Error creating payment."
+  },
+  "errorPortal": {
+    "message": "Error opening the portal."
+  },
+  "errorUpload": {
+    "message": "Error sending. Try again."
+  },
+
+  "micBtnAriaLabel": {
+    "message": "Add a voice message"
+  },
+
+  "requestMicTitle": {
+    "message": "RapidVoc — Microphone authorization"
+  },
+  "requestMicStatus": {
+    "message": "Microphone authorization in progress..."
+  },
+  "requestMicAutoClose": {
+    "message": "This tab will close automatically."
+  }
+}

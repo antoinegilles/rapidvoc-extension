@@ -1,0 +1,174 @@
+{
+  "extName": {
+    "message": "RapidVoc"
+  },
+  "extDescription": {
+    "message": "Enregistre et envoie des messages vocaux depuis Gmail."
+  },
+
+  "loginTitle": {
+    "message": "RapidVoc"
+  },
+  "loginSubtitle": {
+    "message": "Enregistre et envoie des messages vocaux depuis Gmail."
+  },
+  "loginGoogle": {
+    "message": "Continuer avec Google"
+  },
+
+  "appLogoTitle": {
+    "message": "RapidVoc"
+  },
+  "avatarAlt": {
+    "message": "Avatar"
+  },
+
+  "inputTitlePlaceholder": {
+    "message": "Titre du vocal (optionnel)"
+  },
+  "recordAriaLabel": {
+    "message": "Enregistrer"
+  },
+  "idleLabel": {
+    "message": "Enregistrer un vocal"
+  },
+  "idleHint": {
+    "message": "Appuie sur le micro pour commencer"
+  },
+
+  "btnStop": {
+    "message": "Terminer"
+  },
+  "btnPause": {
+    "message": "Pause"
+  },
+  "btnRestart": {
+    "message": "Recommencer"
+  },
+  "btnResume": {
+    "message": "Reprendre"
+  },
+
+  "addTitle": {
+    "message": "Ajouter un titre"
+  },
+  "editTitleAriaLabel": {
+    "message": "Modifier le titre"
+  },
+  "titleInputPlaceholder": {
+    "message": "Titre du vocal"
+  },
+  "listenAriaLabel": {
+    "message": "Écouter"
+  },
+  "btnRedo": {
+    "message": "Refaire"
+  },
+  "btnSend": {
+    "message": "Envoyer"
+  },
+
+  "uploadingText": {
+    "message": "Envoi en cours..."
+  },
+  "successMsg": {
+    "message": "Vocal inséré dans le mail !"
+  },
+  "btnNewVocal": {
+    "message": "Nouveau vocal"
+  },
+
+  "closeAriaLabel": {
+    "message": "Fermer"
+  },
+
+  "upgradeCardTitle": {
+    "message": "Besoin de plus de temps ?"
+  },
+  "upgradeCardDesc": {
+    "message": "Passe en Pro pour des <strong>messages illimités</strong> et un <strong>enregistrement illimité</strong>."
+  },
+  "upgradeCardCta": {
+    "message": "Passer en Pro"
+  },
+
+  "defaultMic": {
+    "message": "Micro par défaut"
+  },
+
+  "signOut": {
+    "message": "Déconnexion"
+  },
+
+  "modalBadge": {
+    "message": "Débloquez toutes les fonctionnalités"
+  },
+  "modalTitle": {
+    "message": "Passez en <span class=\"upgrade-modal-highlight\">Pro</span>"
+  },
+  "featureUnlimitedRecordings": {
+    "message": "Enregistrements illimités"
+  },
+  "featureUnlimitedMessages": {
+    "message": "Messages illimités"
+  },
+  "featureAutoTranscription": {
+    "message": "Transcription automatique"
+  },
+  "modalCta": {
+    "message": "Continuer avec Pro"
+  },
+  "modalPrice": {
+    "message": "20 €/mois. Résiliable à tout moment."
+  },
+
+  "errorAuth": {
+    "message": "Erreur de connexion. Réessaie."
+  },
+  "errorNoMic": {
+    "message": "Aucun micro détecté"
+  },
+  "errorMicGeneric": {
+    "message": "Microphone $INDEX$",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorMimeNotSupported": {
+    "message": "Format audio non supporté par ton navigateur."
+  },
+  "errorMicDenied": {
+    "message": "Accès au micro refusé. Autorise-le dans les paramètres."
+  },
+  "errorMicAccess": {
+    "message": "Impossible d'accéder au micro."
+  },
+  "errorSessionExpired": {
+    "message": "Session expirée. Reconnecte-toi."
+  },
+  "errorCheckout": {
+    "message": "Erreur lors de la création du paiement."
+  },
+  "errorPortal": {
+    "message": "Erreur lors de l'ouverture du portail."
+  },
+  "errorUpload": {
+    "message": "Erreur lors de l'envoi. Réessaie."
+  },
+
+  "micBtnAriaLabel": {
+    "message": "Ajouter un message vocal"
+  },
+
+  "requestMicTitle": {
+    "message": "RapidVoc — Autorisation micro"
+  },
+  "requestMicStatus": {
+    "message": "Autorisation du microphone en cours..."
+  },
+  "requestMicAutoClose": {
+    "message": "Cet onglet va se fermer automatiquement."
+  }
+}
