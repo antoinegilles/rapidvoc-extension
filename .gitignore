@@ -4,5 +4,8 @@
 # ── Node (si tu ajoutes des dépendances plus tard) ──────────────────────
 node_modules/
 
+# ── Config Firebase (contient la clé API) ────────────────────────────────
+src/firebase-config.js
+
 # ── Paquets de distribution ──────────────────────────────────────────────
 *.zip
